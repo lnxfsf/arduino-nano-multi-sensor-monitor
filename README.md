@@ -34,5 +34,5 @@ Non-blocking (`millis()`) 6-mode embedded project on **Arduino Nano (ATmega328P)
 
 ## Setup Photo & Demo Video
 ![Arduino Nano Breadboard Setup](docs/setup.jpg)
-
-* **Demo Video:** [Watch project demo (docs/demo.mp4)](docs/demo.mp4)
+![scheme](docs/scheme.jpg)
+![video](docs/demo.mp4)
