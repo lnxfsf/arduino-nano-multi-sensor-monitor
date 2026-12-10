@@ -2,7 +2,7 @@
 
 Non-blocking (`millis()`) 6-mode embedded project on **Arduino Nano (ATmega328P)** combining **DHT11**, **HC-SR04** (proximity displayed in **mm**), a **vibration sensor (`D9`)**, a **TM1637 4-digit display**, **green and white LEDs**, a **buzzer (`D8`)**, and a **single push button (`A2`)**.
 
-* **Live Project Page (GitHub Pages):** `https://your-username.github.io/arduino-nano-multi-sensor-monitor/`
+* **Live Project Page (GitHub Pages):** `https://lnxfsf.github.io/arduino-nano-multi-sensor-monitor/`
 
 ## Operating Modes (`A2` Button)
 * **Short press:** cycles modes `0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 0`
@@ -34,5 +34,3 @@ Non-blocking (`millis()`) 6-mode embedded project on **Arduino Nano (ATmega328P)
 
 ## Setup Photo & Demo Video
 ![Arduino Nano Breadboard Setup](docs/setup.jpg)
-![scheme](docs/scheme.jpg)
-![video](docs/demo.mp4)
