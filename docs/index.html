@@ -159,5 +159,23 @@
       </video>
     </section>
   </div>
+
+<script>
+    fetch('serial_output.txt')
+      .then(function (res) {
+        if (!res.ok) throw new Error('File not found');
+        return res.text();
+      })
+      .then(function (text) {
+        document.getElementById('serial-log').textContent = text;
+      })
+      .catch(function () {
+        document.getElementById('serial-log').textContent =
+          'Mode:0 | T:24.0C | H:48% | DistMm:67mm | Vib:0 | Stop:12s | Clk:12:12\n' +
+          '[VIB] Detektovana vibracija #1\n' +
+          '[MODE] Rezim -> 1';
+      });
+  </script>
+
 </body>
 </html>
