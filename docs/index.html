@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Nano Multi-Mode Sensor Monitor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { font-size: 1.2rem; margin-bottom: 0.85rem; color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+    .mode-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .mode-num { font-weight: 700; color: var(--green); font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    ul { padding-left: 1.2rem; color: var(--muted); }
+    li { margin-bottom: 0.4rem; }
+    li strong { color: var(--text); }
+    .photo {
+      margin-top: 0.75rem;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Embedded C++ • Arduino Nano (ATmega328P)</span>
+      <h1>Multi-Mode Sensor &amp; Vibration Monitor</h1>
+      <p class="subtitle">
+        Neblokirajući sistem sa 6 režima rada, TM1637 4-cifrenim displejem, upravljanjem jednim dugmetom (<code>A2</code>)
+        i serijskom telemetrijom na <code>115200</code> baud.
+      </p>
+    </header>
+
+    <section>
+      <h2>Režimi rada (jedno dugme na A2)</h2>
+      <div class="grid">
+        <div class="mode-box">
+          <div class="mode-num">Režim 0 — Klima</div>
+          <div>Prikazuje temperaturu (°C) sa DHT11 senzora; vlaga se ispisuje na Serial Monitor.</div>
+        </div>
+        <div class="mode-box">
+          <div class="mode-num">Režim 1 — Blizina (mm)</div>
+          <div>Filtrirana udaljenost sa HC-SR04 preračunata u milimetre (npr. 6.7 cm → 67 mm).</div>
+        </div>
+        <div class="mode-box">
+          <div class="mode-num">Režim 2 — Vibracije</div>
+          <div>Broji impulse sa D9, pali bijelu LED i pušta kratak ton na zvučniku (D8) samo kod vibracija.</div>
+        </div>
+        <div class="mode-box">
+          <div class="mode-num">Režim 3 — Auto-scan</div>
+          <div>Automatski smjenjuje očitavanja temperature, blizine (mm) i broja vibracija na displeju.</div>
+        </div>
+        <div class="mode-box">
+          <div class="mode-num">Režim 4 — Štoperica</div>
+          <div>Broji sekunde; dugi pritisak (~800 ms) na A2 resetuje štopericu (ili brojač vibracija u režimu 2).</div>
+        </div>
+        <div class="mode-box">
+          <div class="mode-num">Režim 5 — Sat (MM:SS)</div>
+          <div>Demonstracioni brojač minuta i sekundi sa dvotačkom na TM1637 displeju.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Raspored pinova</h2>
+      <table>
+        <thead>
+          <tr><th>Komponenta</th><th>Pin(ovi)</th><th>Napomena</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HC-SR04 (TRIG / ECHO)</td><td>D2 / D3</td><td>Moving average filter udaljenosti</td></tr>
+          <tr><td>TM1637 Displej (CLK / DIO)</td><td>D4 / D5</td><td>4 cifre, podrška za dvotačku (0x40)</td></tr>
+          <tr><td>Zelena LED</td><td>D6</td><td>Indikator režima / rada</td></tr>
+          <tr><td>DHT11</td><td>D7</td><td>Temperatura i vlažnost</td></tr>
+          <tr><td>Zvučnik (Buzzer)</td><td>D8</td><td>Odziv samo na detektovane vibracije</td></tr>
+          <tr><td>Senzor vibracija</td><td>D9</td><td>Čita se u svakom loop() prolazu</td></tr>
+          <tr><td>Bijela LED</td><td>D11</td><td>Impuls pri vibracijama / scan</td></tr>
+          <tr><td>Dugme režima</td><td>A2</td><td>INPUT_PULLUP ka GND (kratak i dugi pritisak)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Inženjerske napomene</h2>
+      <ul>
+        <li><strong>Bez blokirajućeg <code>delay()</code> u glavnoj logici:</strong> tajming dugmeta, displeja i brojača oslanja se na <code>millis()</code>.</li>
+        <li><strong>Hardverska napomena za Nano:</strong> pinovi <code>A6</code> i <code>A7</code> su samo analogni ulazi bez internog pull-up otpornika, pa dugme koristi <code>A2</code> sa <code>INPUT_PULLUP</code>.</li>
+        <li><strong>Brza detekcija vibracija:</strong> senzor na <code>D9</code> se provjerava u svakom prolazu <code>loop()</code> kako kratki udarci ne bi bili propušteni.</li>
+      </ul>
+      <!-- Ako ubacis sliku docs/setup.jpg, odkomentarisi liniju ispod: -->
+      <!-- <img class="photo" src="setup.jpg" alt="Arduino Nano sklop na breadboard-u" /> -->
+    </section>
+  </div>
+</body>
+</html>
